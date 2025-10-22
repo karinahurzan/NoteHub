@@ -13,7 +13,7 @@ const noteHubApi = axios.create({
 
 interface NoteResponse {
   notes: Note[];
-  totalpages: number;
+  totalPages: number;
   totalNotes: number;
 }
 
