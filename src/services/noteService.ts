@@ -1,0 +1,44 @@
+import axios from "axios";
+import type { Note } from "../types/note";
+
+const API_KEY = import.meta.env.VITE_NOTEHUB_TOKEN;
+
+const noteHubApi = axios.create({
+  baseURL: "https://notehub-public.goit.study/api/notes",
+  headers: {
+    Accept: "application/json",
+    Authorization: `Bearer ${API_KEY}`,
+  },
+});
+
+interface NoteResponse {
+  notes: Note[];
+  totalpages: number;
+  totalNotes: number;
+}
+
+export const fetchNotes = async (
+  search: string,
+  page: number = 1,
+  perPage: number = 10
+): Promise<NoteResponse> => {
+  const params = { search, page, perPage };
+
+  const { data } = await noteHubApi.get<NoteResponse>("", { params });
+
+  return data;
+};
+
+export const createNote = async (
+  newNote: Pick<Note, "title" | "content" | "tag">
+) => {
+  const { data } = await noteHubApi.post<Note>("", newNote);
+
+  return data;
+};
+
+export const deleteNote = async (id: string) => {
+  const { data } = await noteHubApi.delete<Note>(`/${id}`);
+
+  return data;
+};
